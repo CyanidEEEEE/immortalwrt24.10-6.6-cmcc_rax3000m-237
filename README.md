@@ -17,6 +17,12 @@
 - **文件系统与 USB**：`kmod-fs-btrfs` + `btrfs-progs`、`kmod-fs-ext4` + `e2fsprogs`、`kmod-fs-ntfs3` + `ntfs3-mount` + `ntfs-3g-utils` + `kmod-nls-utf8`、`kmod-fs-exfat`、`kmod-fs-vfat`、`kmod-usb-storage` + `kmod-usb-storage-uas` + `kmod-usb3`
 - **常用工具**：`luci-app-ttyd`、`luci-app-lucky`、`luci-app-zerotier`
 
+## 固化本地化定制（`diy-part2.sh`）
+
+- **默认关闭 `firewall.fullcone`**：将 `firewall4` 默认 `option fullcone` 置为 `0`（仍保留 `kmod-nft-fullcone` 模块，需要时可在 LuCI 按需开启），避免默认搭配 Linux 6.12 + MTK HNAT 触发死锁。
+- **原生 OpenList 支持 FTP / SFTP**：修补 `openlist.init`，读取 UCI `ftp_*` / `sftp_*` 选项并持久化生成 `:5221`（FTP）与 `:5222`（SFTP）配置，保留配置升级后不失效。
+- **MTK 无线 Group Rekey 可关闭**：修补 `mtwifi-cfg-ucode/converter.uc`，支持 `wpa_group_rekey='0'` 自动生成 `RekeyMethod=DISABLE`。
+
 ## 使用与刷机注意事项
 
 1. **禁止保留配置升级**：从 24.10（`opkg` / 6.6）跨大版本刷入 25.12（`apk` / 6.12）时，请务必取消勾选“保留配置”，刷机后清理浏览器缓存。

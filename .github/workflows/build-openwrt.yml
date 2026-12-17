@@ -5,6 +5,14 @@ permissions:
   actions: write
 
 on:
+  push:
+    branches:
+      - openwrt-25.12
+    paths:
+      - 'diy-part1.sh'
+      - 'diy-part2.sh'
+      - '.config'
+      - '.github/workflows/build-openwrt.yml'
   repository_dispatch:
   workflow_dispatch:
     inputs:
@@ -170,6 +178,7 @@ jobs:
         后台：192.168.212.1 | 账号：root | 密码：无 | 默认主题：Argon
         集成插件：passwall2(xray-core) openlist ksmbd wsdd2 vsftpd diskman hd-idle btrfs ntfs3 ttyd lucky zerotier mtwifi-cfg turboacc-mtk
         编译源码：https://github.com/chasey-dev/immortalwrt-mt798x-rebase (25.12 / Linux 6.12)
+        本地化定制：默认关闭 firewall.fullcone（仍可按需开启）、原生 OpenList 支持 UCI 配置 FTP(:5221)/SFTP(:5222)、mtwifi 支持 wpa_group_rekey=0 禁用定时 Rekey。
         注意：
         1. 从 24.10 跨大版本升级至 25.12 请勿保留配置。
         2. 刷机后请将 OpenList 数据与缓存目录设置到外挂硬盘。
