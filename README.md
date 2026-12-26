@@ -22,8 +22,6 @@
 - **默认关闭 `firewall.fullcone`**：将 `firewall4` 默认 `option fullcone` 置为 `0`（仍保留 `kmod-nft-fullcone` 模块，需要时可在 LuCI 按需开启），避免默认搭配 Linux 6.12 + MTK HNAT 触发死锁。
 - **原生 OpenList 支持 FTP / SFTP**：修补 `openlist.init`，读取 UCI `ftp_*` / `sftp_*` 选项并持久化生成 `:5221`（FTP）与 `:5222`（SFTP）配置，保留配置升级后不失效。
 - **MTK 无线 Group Rekey 可关闭**：修补 `mtwifi-cfg-ucode/converter.uc`，支持 `wpa_group_rekey='0'` 自动生成 `RekeyMethod=DISABLE`。
-- **MT7981 双核 RPS 与 `pppoe-wan` 负载均衡**：修补 `mtk-smp/files/smp.sh`，在 `MT7981_whnat()` 中将 `$ethif1 $ethif2` 加入 `CPU1_RPS` 并对 `pppoe-wan` 启用双核 RPS（`3`），消除单核 CPU0 软中断丢包。
-- **网络队列与 RPS 流表调优**：预置 `/etc/sysctl.d/99-netdev-tuning.conf`，将 `net.core.netdev_max_backlog` 与 `net.core.rps_sock_flow_entries` 提升至 `4096`。
 - **修复 `fw4` 软件 Flow Offload 桥接端口展开**：新增 `firewall4` 补丁 `900-fw4-sw-offload-resolve-lower-devices.patch`，在关闭 `mtkhnat`、仅开启软件 `flow_offloading='1'` 时同样展开 `br-lan` 下挂物理/无线端口（`lan1-3`、`ra0`、`rax0`），确保 MTK 6.12 内核下 `[OFFLOAD]` 正常命中。
 
 ## 使用与刷机注意事项
